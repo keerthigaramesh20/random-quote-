@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Random Quote Generator</title>
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Font Awesome icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+  <!-- Favorites toggle button (top-right) -->
+  <button id="favToggleBtn" aria-label="Open favorites panel">
+    <i class="fa-solid fa-bookmark"></i>
+    Favorites
+    <span class="fav-badge" id="favBadge" style="display:none">0</span>
+  </button>
+
+  <!-- Backdrop -->
+  <div id="backdrop"></div>
+
+  <!-- Favorites Panel -->
+  <aside id="favoritesPanel" role="dialog" aria-label="Saved Quotes" aria-hidden="true">
+    <div class="panel-header">
+      <h2><i class="fa-solid fa-heart"></i> Saved Quotes</h2>
+      <button id="closePanelBtn" aria-label="Close panel">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+    <div class="panel-body" id="panelBody">
+      <p class="empty-state">No favorites yet.<br>Hit <i class="fa-solid fa-heart"></i> to save a quote.</p>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <div class="container">
+
+    <!-- Header -->
+    <div class="app-header">
+      <i class="fa-solid fa-quote-left header-icon"></i>
+      <h1>Quote of the Day</h1>
+      <p class="subtitle">Inspiration, one quote at a time</p>
+    </div>
+
+    <!-- Quote card -->
+    <div class="quote-box" id="quoteBox">
+      <div class="quote-meta" id="quoteMeta"></div>
+      <p class="quote-text" id="quoteText" aria-live="polite">
+        <i class="fa-solid fa-spinner fa-spin"></i> Loading…
+      </p>
+      <p class="quote-author" id="quoteAuthor"></p>
+      <div class="quote-counter" id="quoteCounter"></div>
+    </div>
+
+    <!-- Buttons -->
+    <div class="buttons">
+      <button id="newQuoteBtn" title="New Quote">
+        <i class="fa-solid fa-shuffle"></i> New Quote
+      </button>
+      <button id="favoriteBtn" title="Save to favorites" aria-pressed="false">
+        <i class="fa-regular fa-heart"></i> Favorite
+      </button>
+      <button id="copyBtn" title="Copy to clipboard">
+        <i class="fa-regular fa-copy"></i> Copy
+      </button>
+      <button id="tweetBtn" title="Share on Twitter">
+        <i class="fa-brands fa-x-twitter"></i> Tweet
+      </button>
+    </div>
+
+    <!-- Footer -->
+    <p class="footer-text">Powered by <a href="https://dummyjson.com" target="_blank" rel="noopener">DummyJSON</a></p>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
